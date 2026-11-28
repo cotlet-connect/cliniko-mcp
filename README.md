@@ -104,6 +104,80 @@ python3 cliniko_agent.py tools     # list Cotlet.dev tools
 python3 cliniko_agent.py serve     # start the stdio MCP server (same as no argument)
 ```
 
+## What you can ask your AI to do in Cliniko
+
+These are real jobs Cliniko users asked about. Cotlet lets ChatGPT, Claude or any MCP client do them in your own signed-in Cliniko account.
+
+### Cancellations and rebooking
+
+#### Can ChatGPT or Claude fill a cancelled slot from my Cliniko wait list?
+
+Partly. Cliniko keeps the wait list and sends its own SMS. With Cotlet, ChatGPT or Claude reads the wait list and the calendar, finds who fits the freed slot and drafts a text to the best three. Cotlet does not send texts itself, and nothing goes out until you say yes.
+
+Ask your agent: "Tomorrow's 10am with Sarah was cancelled. Check the Cliniko wait list, find who fits that slot and draft a text to the best three. Send nothing."
+
+As an API endpoint: Yes. Save the cancelled-slot check as an endpoint in Cotlet and call it from n8n or Make each time a cancellation comes in.
+
+#### Can AI find Cliniko patients who haven't rebooked and draft a message to them?
+
+Yes. Cliniko's recalls are a list you set per patient, not an automatic message. With Cotlet, your agent lists patients seen in the last 60 days with no future appointment and no recall, and drafts a rebooking text for each. Nothing is sent until you say yes.
+
+Ask your agent: "List Cliniko patients seen in the last 60 days with no future appointment and no recall set. Draft a short rebooking text for each."
+
+As an API endpoint: Yes. Save the patient list as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier.
+
+#### Can AI read SMS replies to Cliniko reminders and tell me who wants to reschedule?
+
+Yes. Cliniko shows SMS replies on your dashboard. With Cotlet, your agent reads today's replies, lists who wants to cancel or move, and checks the calendar for free slots that suit each of them. It changes no booking until you say yes.
+
+Ask your agent: "Read today's SMS replies to Cliniko appointment reminders. List who wants to cancel or move and which free slots would suit them."
+
+As an API endpoint: Yes. Save the reply check as an endpoint in Cotlet and call it every afternoon from n8n, Make or a script.
+
+### Attendance, notes and forms
+
+#### How do I get a list of patients who did not attend in Cliniko every month?
+
+Yes. Cliniko's appointment reports show cancellations and visits that did not happen. With Cotlet, your agent reads them for the month and gives you one list with patient, practitioner, date and whether a cancellation fee was invoiced.
+
+Ask your agent: "Which Cliniko patients did not attend this month? Show practitioner, date and whether a cancellation fee was invoiced."
+
+As an API endpoint: Yes. Save the list as an endpoint in Cotlet that returns JSON, and call it on the first of each month from n8n, Make or Zapier.
+
+#### Can ChatGPT tell me which practitioners have draft treatment notes in Cliniko?
+
+Yes. Cliniko has a screen for finding draft treatment notes. With Cotlet, ChatGPT or Claude reads it in your signed-in account and gives you a count of draft notes per practitioner for the week you name.
+
+Ask your agent: "Which Cliniko practitioners still have draft treatment notes from last week? Give me a count per practitioner."
+
+As an API endpoint: Yes. Save the count as an endpoint in Cotlet and call it every Friday from n8n, Make or Zapier.
+
+#### Can AI remind new Cliniko patients to fill in their intake form before the first visit?
+
+Yes. Cliniko sends secure patient forms. With Cotlet, your agent lists new patients booked for tomorrow who have not completed their form and drafts a reminder for each. Nothing is sent until you say yes.
+
+Ask your agent: "Which new Cliniko patients booked for tomorrow have not completed their intake form? Draft a short reminder for each."
+
+As an API endpoint: Yes. Save the check as an endpoint in Cotlet and call it every afternoon from n8n, Make or Zapier.
+
+### Invoices and spreadsheets
+
+#### Can AI chase unpaid Cliniko invoices, including insurers and NDIS?
+
+Yes. Cliniko has a view of all outstanding invoices. With Cotlet, your agent lists the ones older than 14 days, splits patients from third parties such as insurers and NDIS, and drafts a reminder for each. Cotlet does not collect payments, and nothing is sent until you say yes.
+
+Ask your agent: "List Cliniko outstanding invoices older than 14 days. Split patients from third parties like insurers and NDIS, and draft a reminder for each."
+
+As an API endpoint: Yes. Save the overdue invoice list as an endpoint in Cotlet and call it every Monday from n8n, Make or Zapier.
+
+#### How do I export Cliniko reports to Google Sheets without doing it by hand every week?
+
+Yes. Cliniko has no Zapier app, and its own Xero link pushes invoices and payments. With Cotlet, your agent reads the report in your signed-in Cliniko account, such as new patients with referral source and postcode, and adds the rows to your Google Sheet. Nothing is added until you say yes.
+
+Ask your agent: "Put this month's new Cliniko patients in my Google Sheet with referral source, postcode and first practitioner."
+
+As an API endpoint: Yes. Save the report read as an endpoint in Cotlet that returns JSON, and call it every Friday from n8n, Make or Zapier to fill the sheet.
+
 ## Questions from Cliniko users
 
 **Does Cliniko have an API?**
